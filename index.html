@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师节贺卡 - 致守望者</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f3e5ff 0%, #e6d1ff 100%);
+            font-family: 'Ma Shan Zheng', cursive;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .card-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            perspective: 1000px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.3);
+            padding: 40px;
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(106, 27, 154, 0.4);
+        }
+        
+        h1 {
+            color: #6a1b9a;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quote {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #4a235a;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        
+        .signature {
+            font-size: 1.3rem;
+            color: #8e24aa;
+            text-align: right;
+            font-style: italic;
+            margin-top: 20px;
+            animation: fadeIn 3s ease-in-out;
+        }
+        
+        .petal {
+            position: absolute;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 3.185-9 7.115 0 3.53 3.793 6.408 9 6.408s9-2.878 9-6.408C21 6.185 16.97 3 12 3z" fill="%239c27b0"/></svg>');
+            background-size: contain;
+            opacity: 0.7;
+            z-index: 1;
+            animation: falling linear infinite;
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translate(0, -10%) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(var(--random-x), 100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .chalkboard {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 80px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 0.9rem;
+            transform: rotate(-5deg);
+            box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+            animation: wobble 3s ease-in-out infinite;
+        }
+        
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <h1>教师节快乐</h1>
+            <div class="quote">
+                "您见过我们凌晨交的作业，<br>
+                记得我们课间偷吃的糖果，<br>
+                更珍藏每双眼睛突然亮起的瞬间。<br>
+                这份比时光更绵长的守望，<br>
+                终将化作我们走向远行的勇气。<br>
+                愿您的小黑板永远写满春天。"
+            </div>
+            <div class="signature">—— 致守望者</div>
+        </div>
+        <div class="chalkboard">春天</div>
+    </div>
+
+    <script>
+        function createPetals() {
+            const petalCount = 30;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                // 随机大小
+                const size = Math.random() * 20 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                // 随机位置
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.top = `${-size}px`;
+                
+                // 随机动画时间和延迟
+                const duration = Math.random() * 10 + 5;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // 随机水平移动
+                petal.style.setProperty('--random-x', `${Math.random() * 200 - 100}px`);
+                
+                document.body.appendChild(petal);
+            }
+        }
+        
+        window.onload = createPetals;
+    </script>
+</body>
+</html>
